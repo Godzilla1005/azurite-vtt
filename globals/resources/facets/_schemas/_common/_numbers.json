@@ -51,6 +51,15 @@
                 "max": { "$ref": "#/$defs/nonpositive_int" }
             }
         },
+        "negative_to_nonnegative": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["min", "max"],
+            "properties": {
+                "min": { "$ref": "#/$defs/negative_int" },
+                "max": { "$ref": "#/$defs/nonnegative_int" }
+            }
+        },
         "negative_to_negative": {
             "type": "object",
             "additionalProperties": false,
@@ -60,19 +69,24 @@
                 "max": { "$ref": "#/$defs/negative_int" }
             }
         },
-        "_single": {
-            "anyOf": [
-                { "$ref": "#/$defs/positive_int" },
-                { "$ref": "#/$defs/negative_int" },
-                { "$ref": "#/$defs/nonpositive_int" },
-                { "$ref": "#/$defs/nonnegative_int" }
-            ]
+        "negative_to_positive": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["min", "max"],
+            "properties": {
+                "min": { "$ref": "#/$defs/negative_int" },
+                "max": { "$ref": "#/$defs/positive_int" }
+            }
         },
+        "_single": { "type": "integer" },
         "_range": {
-            "anyOf": [
-                { "$ref": "#/$defs/positive_to_positive" },
-                { "$ref": "#/$defs/nonnegative_to_positive" }
-            ]
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["min", "max"],
+            "properties": {
+                "min": { "type": "integer" },
+                "max": { "type": "integer" }
+            }
         }
     }
 }
